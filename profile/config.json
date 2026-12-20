@@ -1,0 +1,68 @@
+{
+  "username": "sunsunit2k3",
+  "name": "SUNSUN",
+  "fullName": "Nguyễn Sỹ Long",
+  "role": "Freelance developer · Web, mobile & GIS",
+  "location": "Hanoi, Vietnam",
+  "photo": "portrait.png",
+  "about": [
+    ["Build a GitHub profile out of squares", "today"],
+    ["Study cloud architecture and AI agents", "this week"],
+    ["Release VFont for Vivo and iQOO phones", "Nov 2026"],
+    ["Start building Flutter apps", "Jan 2024"]
+  ],
+  "stack": [
+    "Flutter",
+    "Dart",
+    "React",
+    "TypeScript",
+    "JavaScript",
+    "Node.js",
+    "Java",
+    "Android",
+    "PostgreSQL",
+    "PostGIS",
+    "Mapbox",
+    "Leaflet",
+    "Docker",
+    "AWS",
+    "Git",
+    "GitHub"
+  ],
+  "projects": [
+    {
+      "name": "VFont",
+      "url": "https://github.com/sunsunit2k3/VFont",
+      "description": "Apply fonts, icons and local themes on Vivo and iQOO phones without root.",
+      "language": "Java",
+      "tags": ["Android", "Shizuku"]
+    },
+    {
+      "name": "gis-web-pollution-warning",
+      "url": "https://github.com/sunsunit2k3/gis-web-pollution-warning",
+      "description": "Map air pollution warnings so visitors can check conditions by area.",
+      "language": "JavaScript",
+      "tags": ["WebGIS", "Air quality"]
+    },
+    {
+      "name": "student_management_app",
+      "url": "https://github.com/sunsunit2k3/student_management_app",
+      "description": "Organize student records in a single management app.",
+      "language": "TypeScript",
+      "tags": ["Education", "Records"]
+    },
+    {
+      "name": "flutter_todo_user",
+      "url": "https://github.com/sunsunit2k3/flutter_todo_user",
+      "description": "Keep a personal to-do list and track tasks in Flutter.",
+      "language": "Dart",
+      "tags": ["Flutter", "Tasks"]
+    }
+  ],
+  "links": {
+    "Facebook": "https://www.facebook.com/sunssunnn/?locale=vi_VN",
+    "GitHub": "https://github.com/sunsunit2k3",
+    "LinkedIn": "",
+    "Email": ""
+  }
+}
