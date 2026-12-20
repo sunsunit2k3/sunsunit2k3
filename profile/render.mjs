@@ -46,20 +46,17 @@ for (const dark of [false, true]) {
   const theme = dark ? "dark" : "light";
   const [bg, border, ink, muted, ...q] = (
     dark
-      ? "140A0B 2E1A1C FBF3EC A98F8B 24100F 5A0D12 9A1218 E1141A FF5A5E"
-      : "FBF3EC EAD3CC 1E0B0C 7A5E5A F1E2DD F7C6BF F08A80 E1141A 9A0B10"
+      ? "091422 28465E E8F6FF 91ACC4 13263C 15506A 128AA4 16CBDF 79F4FF"
+      : "F3F9FF B8D4E7 102C48 48657C DFEEF7 B5E5EB 62CBDA 0086A0 075976"
   )
     .split(" ")
     .map((x) => "#" + x);
-  const red = dark ? q[4] : q[3];
-  const colors = [
-    red,
-    dark ? "#ffaca2" : q[4],
-    dark ? q[2] : q[2],
-    ink,
-    muted,
-    dark ? "#af4047" : "#d59086",
-  ];
+  const accent = dark ? q[4] : q[3];
+  const violet = dark ? "#A78BFA" : "#7046CE";
+  const colors = dark
+    ? ["#3CE7F3", "#A78BFA", "#60A5FA", "#4ADE80", "#FBBF24", "#F472B6"]
+    : ["#0089A6", "#8053DA", "#3479C5", "#25884C", "#C18715", "#C45192"];
+  const columnsUsed = new Map();
   const rect = (x, y, w, h, fill, r = 3, extra = "") =>
     `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${fill}" ${extra}/>`;
   const sq = (x, y, s, c, delay, kind = "pop", r = 2) =>
@@ -77,7 +74,7 @@ for (const dark of [false, true]) {
     max = Infinity,
   ) =>
     `<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${fill}" font-size="${Math.min(size, Math.floor(max / (0.61 * String(value).length)))}">${escape(value)}</text>`;
-  const arrow = (x, y, c = red) =>
+  const arrow = (x, y, c = accent) =>
     `<path d="M${x} ${y}l18 -18m-16 0h16v16" stroke="${c}" stroke-width="3" fill="none"/>`;
   function logo(label, x, y, s, c) {
     const key = label.toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -99,7 +96,7 @@ for (const dark of [false, true]) {
           36 + (i % 2) * 13,
           32 + Math.floor(i / 2) * 13,
           10,
-          q[i + 1],
+          i === 3 ? violet : q[i + 1],
           i * 60,
         ),
       ) +
@@ -132,9 +129,17 @@ for (const dark of [false, true]) {
  @keyframes drop{0%{opacity:0;transform:translateY(-28px)}4%,82%{opacity:1;transform:none}88%,100%{opacity:0}}
  @keyframes flip{0%,88%,100%{opacity:0;transform:rotateY(90deg)}5%,82%{opacity:1;transform:none}}
  @keyframes line{0%,88%,100%{transform:scaleY(0)}10%,82%{transform:scaleY(1)}}
- @keyframes glow{0%,88%,100%{opacity:0;transform:scale(.3)}3%,10%,18%,82%{opacity:1;transform:none;fill:${red}}14%{fill:${dark ? "#ffddd4" : "#ff7870"};transform:scale(1.09)}}
+ @keyframes glow{0%,88%,100%{opacity:0;transform:scale(.3)}3%,10%,18%,82%{opacity:1;transform:none;fill:${accent}}14%{fill:${dark ? "#E0FCFF" : "#3AE5EE"};transform:scale(1.09)}}
  @media(prefers-reduced-motion:reduce){*{animation:none!important}}`;
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img"><title>${escape(alt)}</title><style>${css}</style>${rect(1, 1, w - 2, h - 2, bg, 22, `stroke="${border}" stroke-width="2"`)}${body}</svg>`;
+    // All rows occupy exactly 1280 units. The inner gaps are transparent
+    // space inside the SVG slots, so GFM's inline image spacing cannot
+    // shrink an entire row or push the last card onto a new line.
+    const columns = w === 1280 ? 1 : w === 630 ? 2 : 4;
+    const column = (columnsUsed.get(w) || 0) % columns;
+    columnsUsed.set(w, (columnsUsed.get(w) || 0) + 1);
+    const slot = 1280 / columns;
+    const inset = columns === 1 ? 0 : ((slot - w) * column) / (columns - 1);
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${slot}" height="${h}" viewBox="${-inset} 0 ${slot} ${h}" role="img"><title>${escape(alt)}</title><style>${css}</style>${rect(1, 1, w - 2, h - 2, bg, 22, `stroke="${border}" stroke-width="2"`)}${body}</svg>`;
     const file = `${id}-${theme}.svg`;
     generated.add(file);
     fs.writeFileSync("profile/cards/" + file, svg);
@@ -143,12 +148,12 @@ for (const dark of [false, true]) {
         id,
         alt,
         href,
-        width: w === 1280 ? 100 : w === 630 ? 49 : 23,
+        width: 100 / columns,
       });
   }
   const tones = dark
-    ? ["#490b10", "#760e14", q[2], q[3], q[4], "#ff938c", "#ffcec1"]
-    : ["#59070b", q[4], "#bd1016", q[3], "#ed5753", q[2], q[1]];
+    ? ["#103147", "#17546A", q[2], q[3], q[4], "#A4F7FF", "#D9FCFF"]
+    : ["#093852", q[4], "#066C88", q[3], "#29ADC0", q[2], q[1]];
   const diagonals = Array(79).fill("");
   many(1600, (i) => {
     const v = photo[i * 4],
@@ -170,9 +175,9 @@ for (const dark of [false, true]) {
   });
   let hero = diagonals.map((body, i) => group(body, i * 12, "wave")).join("");
   hero += group(
-    t(450, 66, "@" + cfg.username, 23, red) +
+    t(450, 66, "@" + cfg.username, 23, accent) +
       t(1232, 66, "main", 20, muted, "end") +
-      sq(1157, 52, 12, red),
+      sq(1157, 52, 12, accent),
     80,
   );
   const step = 16,
@@ -195,7 +200,8 @@ for (const dark of [false, true]) {
         null,
         "pop",
         2.5,
-      ) + (lit ? sq(px, py, 13, red, 300 + 24 * x + 12 * y, "glow", 2.5) : "")
+      ) +
+      (lit ? sq(px, py, 13, accent, 300 + 24 * x + 12 * y, "glow", 2.5) : "")
     );
   });
   hero += group(
@@ -219,9 +225,9 @@ for (const dark of [false, true]) {
     const hash = createHash("sha1").update(msg).digest("hex").slice(0, 7);
     log += group(
       sq(39, y - 17, 24, bg) +
-        sq(43, y - 13, 16, i ? q[2] : red) +
-        t(83, y + 3, hash, 22, red) +
-        (!i ? t(206, y + 3, "(HEAD -> main)", 21, red) : "") +
+        sq(43, y - 13, 16, i ? q[2] : accent) +
+        t(83, y + 3, hash, 22, accent) +
+        (!i ? t(206, y + 3, "(HEAD -> main)", 21, accent) : "") +
         t(i ? 206 : 407, y + 3, msg, 23, ink, "start", i ? 850 : 658) +
         t(1240, y + 3, date, 21, muted, "end"),
       120 + 380 * i,
@@ -240,7 +246,7 @@ for (const dark of [false, true]) {
         y = 86 + Math.floor(i / 8) * 152;
       return group(
         rect(x, y, 139, 139, q[0], 14) +
-          logo(item, x + 45, y + 25, 49, ink) +
+          logo(item, x + 45, y + 25, 49, i % 3 === 1 ? violet : accent) +
           t(x + 69.5, y + 113, item, 20, ink, "middle", 128),
         i * 84,
         "flip",
@@ -358,14 +364,14 @@ for (const dark of [false, true]) {
     graph += sq(x, y, 13, q[d.level], i * 2);
     if (k >= 0)
       graph +=
-        sq(x, y, 13, red, 1150 + (k * 1320) / best.length, "pop") +
+        sq(x, y, 13, violet, 1150 + (k * 1320) / best.length, "pop") +
         rect(x + 4, y + 4, 5, 5, bg, 1, anim(1150 + (k * 1320) / best.length));
   });
   graph +=
     t(39, 284, "Less", 18, muted) +
     many(5, (i) => sq(96 + i * 20, 271, 14, q[i], i * 90)) +
     t(202, 284, "More", 18, muted) +
-    sq(696, 271, 14, red) +
+    sq(696, 271, 14, violet) +
     sq(700, 275, 6, bg) +
     t(723, 284, "Longest streak", 18, muted);
   graph += rect(912, 83, 2, 205, border);
@@ -381,7 +387,7 @@ for (const dark of [false, true]) {
     const y = 105 + i * 76;
     graph += group(
       t(943, y, key, 21) +
-        t(1244, y, value, 23, red, "end", 143) +
+        t(1244, y, value, 23, i === 2 ? violet : accent, "end", 143) +
         t(943, y + 27, period, 18, muted),
       420 + i * 400,
     );
@@ -403,7 +409,7 @@ for (const dark of [false, true]) {
   );
   for (const [i, p] of cfg.projects.entries()) {
     let content = group(
-      logo("GitHub", 32, 30, 30, red) +
+      logo("GitHub", 32, 30, 30, accent) +
         t(78, 55, p.name, 28, ink, "start", 480) +
         arrow(574, 53),
     );
@@ -420,7 +426,7 @@ for (const dark of [false, true]) {
           260 + j * 125,
         )),
     );
-    content += group(sq(34, 212, 15, red) + t(60, 226, p.language, 20), 670);
+    content += group(sq(34, 212, 15, accent) + t(60, 226, p.language, 20), 670);
     let end = 597;
     for (const tag of [...p.tags].reverse()) {
       const w = tag.length * 11 + 26;
@@ -446,13 +452,13 @@ for (const dark of [false, true]) {
     const content = group(
       logo(label, 26, 30, 32, c) +
         t(76, 54, label, 24, c) +
-        (url ? arrow(242, 54) : t(265, 53, "off", 17, muted, "end")),
+        (url ? arrow(253, 54) : t(276, 53, "off", 17, muted, "end")),
       i * 250,
       "flip",
     );
     await card(
       "link-" + (i + 1),
-      294,
+      305,
       92,
       label + (url ? "" : " (unconfigured)"),
       content,
@@ -462,7 +468,7 @@ for (const dark of [false, true]) {
     );
   }
   const foot =
-    group(t(36, 63, "$", 25, red) + t(66, 63, "git push origin main", 23)) +
+    group(t(36, 63, "$", 25, accent) + t(66, 63, "git push origin main", 23)) +
     many(31, (i) =>
       sq(373 + i * 17, 48, 13, q[2 + Math.floor(i / 11)], 220 + i * 52),
     ) +
@@ -480,9 +486,9 @@ for (const f of fs.readdirSync("profile/cards"))
     fs.unlinkSync("profile/cards/" + f);
 let md = "<!-- Generated from profile/config.json -->\n\n";
 for (let i = 0; i < rows.length; ) {
-  const n = rows[i].width === 100 ? 1 : rows[i].width === 49 ? 2 : 4;
+  const n = rows[i].width === 100 ? 1 : rows[i].width === 50 ? 2 : 4;
   md +=
-    '<p align="center">\n' +
+    '<p align="left">\n' +
     rows
       .slice(i, i + n)
       .map(({ id, width, alt, href }) => {
@@ -492,7 +498,7 @@ for (let i = 0; i < rows.length; ) {
           throw Error("Use HTTPS or mailto");
         return href ? `<a href="${escape(href)}">${image}</a>` : image;
       })
-      .join(" ") +
+      .join("") +
     "\n</p>\n\n";
   i += n;
 }

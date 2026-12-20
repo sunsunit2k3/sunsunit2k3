@@ -20,7 +20,7 @@ function panel(mode) {
   return `<section id="${mode}"><main><nav>${mode} / README.md <a href="#${mode === "light" ? "dark" : "light"}">View ${mode === "light" ? "dark" : "light"} ↓</a></nav>${body}</main></section>`;
 }
 const html = `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Profile · README preview</title><style>
-body{margin:0;font:14px system-ui}section{background:white;color:#24292f;padding:24px 12px}main{max-width:830px;margin:auto}#dark{background:#0d1117;color:white}nav{display:flex;justify-content:space-between;font:600 14px monospace;margin:8px 0 22px}nav a{color:inherit}p{display:flex;justify-content:space-between;margin:0 0 12px;align-items:center;font-size:0}picture,p a{display:contents}img{height:auto}#dark nav a{transform:none}</style>${panel("light")}${panel("dark").replace("light ↓", "light ↑")}</html>`;
+body{margin:0;font:14px Arial,sans-serif}section{background:white;color:#24292f;padding:24px 12px}main{max-width:830px;margin:auto}#dark{background:#0d1117;color:white}nav{display:flex;justify-content:space-between;font:600 14px monospace;margin:8px 0 22px}nav a{color:inherit}p{margin:0 0 12px;text-align:left}img{height:auto;vertical-align:top;max-width:100%}#dark nav a{transform:none}</style>${panel("light")}${panel("dark").replace("light ↓", "light ↑")}</html>`;
 if (process.argv[2]) fs.writeFileSync(process.argv[2], html);
 else
   http
