@@ -17,7 +17,7 @@
 </p>
 
 <p align="left">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt=" 86 contributions, 4 current days, 5 longest (Aug 28 - Sep 1)"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt=" 86 contributions, 0 current days, 5 longest (Aug 28 - Sep 1)"></picture>
 </p>
 
 <p align="left">
