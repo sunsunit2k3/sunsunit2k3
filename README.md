@@ -13,11 +13,11 @@
 </p>
 
 <p align="left">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="50%" alt="Commits 80 · PRs 2 · Issues 0 · Stars 11 · Repos 23"></picture><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="50%" alt="PLpgSQL 76% · JavaScript 14% · Java 3% · TypeScript 3% · Dart 1% · Other 3%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="50%" alt="Commits 81 · PRs 2 · Issues 0 · Stars 11 · Repos 23"></picture><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="50%" alt="PLpgSQL 76% · JavaScript 14% · Java 3% · TypeScript 3% · Dart 1% · Other 3%"></picture>
 </p>
 
 <p align="left">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt=" 86 contributions, 0 current days, 5 longest (Aug 28 - Sep 1)"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg"><img src="profile/cards/streak-light.svg" width="100%" alt=" 87 contributions, 1 current days, 5 longest (Aug 28 - Sep 1)"></picture>
 </p>
 
 <p align="left">
